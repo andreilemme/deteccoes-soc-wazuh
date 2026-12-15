@@ -2,6 +2,8 @@
 
 Laboratório pessoal de detecção e resposta, montado em dezembro de 2026 num notebook de 8 GB de RAM. O objetivo é praticar o ciclo completo de um SOC: coletar logs de um endpoint, simular técnicas de ataque de forma controlada, detectar no SIEM e documentar a triagem.
 
+![Agente ativo no dashboard, auditoria CIS do endpoint](imagens/agente-ativo-cis.png)
+
 ## Arquitetura
 
 - **Servidor Wazuh 4.14** (manager, indexer e dashboard) em VM Ubuntu Server 24.04 no VirtualBox, 4 GB de RAM e 2 processadores
@@ -21,6 +23,8 @@ Também aprendi na prática que o instalador all-in-one recomenda 8 GB de RAM. C
 Simulação: criação de um usuário local de teste no Windows com `net user`, técnica clássica de persistência.
 
 Resultado: o Wazuh gerou alerta nível 8, regra 60109, "User account enabled or created", acompanhado de "User account changed" (60110) e "Users Group Changed" (60170), formando a cadeia completa do evento em tempo real.
+
+![Alerta de criação de conta no Threat Hunting](imagens/deteccao-criacao-conta.png)
 
 Triagem: conta criada fora de janela de manutenção, sem chamado associado, seria tratada como suspeita até confirmação do responsável pelo endpoint. Ação: validar com o usuário, desabilitar a conta se não reconhecida e buscar outros sinais no mesmo host. No laboratório, a conta foi removida logo após o teste.
 
